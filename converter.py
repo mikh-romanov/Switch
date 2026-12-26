@@ -1,3 +1,4 @@
+from model import score
 
 eng_to_rus = {
     'q': "й", 'w': "ц", 'e': "у", 'r': "к", 't': "е", 'y': "н",
@@ -7,12 +8,16 @@ eng_to_rus = {
     'z': "я", 'x': "ч", 'c': "с", 'v': "м", 'b': "и", 'n': "т",
     'm': "ь", ',': "б", '.': "ю",
 
+
     'Q': "Й", 'W': "Ц", 'E': "У", 'R': "К", 'T': "Е", 'Y': "Н",
     'U': "Г", 'I': "Ш", 'O': "Щ", 'P': "З", '{': "Х", '}': "Ъ",
     'A': "Ф", 'S': "Ы", 'D': "В", 'F': "А", 'G': "П", 'H': "Р",
     'J': "О", 'K': "Л", 'L': "Д", ':': "Ж", '"': "Э", '|': "Ё",
     'Z': "Я", 'X': "Ч", 'C': "С", 'V': "М", 'B': "И", 'N': "Т",
     'M': "Ь", '<': "Б", '>': "Ю",
+
+    '^': ",", '&': ".",
+    '@': '"', '#': "№", '$': "%", '%': ":", '*': ";",
 }
 
 rus_to_eng = {
@@ -51,6 +56,25 @@ def convert(text, direction):
     return ans
 
 
-
 def detect_direction(text):
-    pass
+
+    words = text.split()
+    rus = 0
+    eng = 0
+
+    for word in words:
+        if score(convert(word, 'en_to_ru'), 'ru') > score(convert(word, 'ru_to_en'), 'en'):
+            rus += 1
+        else:
+            eng += 1
+
+    if rus > eng:
+        return 'en_to_ru'
+    else:
+        return 'ru_to_en'
+
+    
+
+print(convert('Привет, rfr ltkf?', detect_direction('Привет, rfr ltkf?')))
+
+    
