@@ -42,6 +42,9 @@ rus_to_eng = {
 
 def convert(text, direction):
     if direction is None:
+        return 'Такого языка нет в доступности'
+
+    if direction == 'no_symbols':
         return text
     ans = ''
     if direction == 'ru_to_en':
@@ -57,32 +60,30 @@ def convert(text, direction):
             else:
                 ans += i
     else:
-        raise ValueError('Такого функции нет')
+        raise ValueError()
     return ans
 
 
 def detect_direction(text):
-    if not any(ch.isalpha() for ch in text):
-        return None
+    eng = 0
+    rus = 0
+    for ch in text:
+        if ch in EN:
+            eng += 1
+        elif ch in RU:
+            rus += 1
+        elif ch.isalpha():
+            return None
 
+    if rus == 0 and eng == 0: return 'no_symbols'
+    if rus == 0: return 'en_to_ru'
+    if eng == 0: return 'ru_to_en'
     
     words = text.split()
     ans = 0
 
-    if len(words) > 1:
-        for word in words:
-            ans += (score(convert(word, 'en_to_ru'), 'ru') - score(convert(word, 'ru_to_en'), 'en'))
+    for word in words:
+        ans += (score(convert(word, 'en_to_ru'), 'ru') - score(convert(word, 'ru_to_en'), 'en'))
 
-        return 'en_to_ru' if ans > 0 else 'ru_to_en'
-    else:
-        eng = 0
-        rus = 0
-        for ch in text:
-            if ch in EN:
-                eng += 1
-            elif ch in RU:
-                rus += 1
-        return 'en_to_ru' if eng > rus else 'ru_to_en'
-
-
+    return 'en_to_ru' if ans > 0 else 'ru_to_en'
     
