@@ -42,10 +42,8 @@ rus_to_eng = {
 
 def convert(text, direction):
     if direction is None:
-        return 'Такого языка нет в доступности'
-
-    if direction == 'no_symbols':
         return text
+
     ans = ''
     if direction == 'ru_to_en':
         for i in text:
@@ -75,7 +73,7 @@ def detect_direction(text):
         elif ch.isalpha():
             return None
 
-    if rus == 0 and eng == 0: return 'no_symbols'
+    if rus == 0 and eng == 0: return None
     if rus == 0: return 'en_to_ru'
     if eng == 0: return 'ru_to_en'
     
